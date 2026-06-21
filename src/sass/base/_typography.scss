@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css?family=Montserrat:400,700");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
 
 h1 {
   font-weight: 700;
@@ -6,7 +6,7 @@ h1 {
 
 p,
 a {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: $default-font-size;
 }
 
@@ -26,8 +26,10 @@ a:hover {
   margin: 0px;
   margin-bottom: 4.5rem;
   font-size: $big-font-size;
-  font-weight: bold;
+  font-weight: 800;
   text-transform: uppercase;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 
   @include respond(phone) {
     font-size: 2.8rem;
@@ -35,13 +37,12 @@ a:hover {
 }
 
 .dark-blue-text {
-  color: $dark-blue-text !important;
+  color: var(--text-primary) !important;
 }
 
 .text-color-main {
   @include supportColorForIE11();
 
-  // Responsive text purple style
   @include respond(phone) {
     background-image: none;
     -webkit-text-fill-color: $secondary-color;

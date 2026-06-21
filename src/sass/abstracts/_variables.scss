@@ -1,15 +1,45 @@
-// COLORS
-$primary-color: #02aab0;
-$secondary-color: #00cdac;
+// COLORS — Base palette
+$primary-color: #0ea5e9;
+$secondary-color: #06b6d4;
+$accent-color: #8b5cf6;
 
 $white-color: #fff;
-
 $dark-grey: #333333;
 $light-grey: #d2d2d2;
-
-$dark-blue-text: #272341; // For Headings
+$dark-blue-text: #f1f5f9;
 
 // FONT SIZE
 $default-font-size: 1.6rem;
 $big-font-size: 4rem;
 $mid-font-size: 2.5rem;
+
+// ============================================
+// DARK MODE ONLY — CSS CUSTOM PROPERTIES
+// ============================================
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #1e293b;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-heavy: rgba(0, 0, 0, 0.5);
+  --gradient-start: #{$primary-color};
+  --gradient-end: #{$accent-color};
+  --hero-bg: #0a0a0f;
+  --hero-text: #f1f5f9;
+  --section-bg: #111118;
+  --footer-bg: #050508;
+  --footer-text: #64748b;
+  --scrollbar-bg: #111118;
+  --scrollbar-thumb: #1e293b;
+  --skill-tag-bg: #1e293b;
+  --skill-tag-text: #e2e8f0;
+  --skill-tag-border: #334155;
+  --tech-tag-bg: rgba(14, 165, 233, 0.15);
+  --tech-tag-text: #38bdf8;
+  --project-card-bg: #16161f;
+}

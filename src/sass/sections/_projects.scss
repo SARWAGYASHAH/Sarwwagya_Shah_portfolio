@@ -1,8 +1,8 @@
 #projects {
-  background-color: $white-color;
-  color: $dark-blue-text;
-  margin-top: -10rem;
-  padding-top: 15rem;
+  background: transparent;
+  color: var(--text-primary);
+  margin-top: 0;
+  padding: 10rem 0;
 
   @include respond(tab-land) {
     margin-top: 0;
@@ -38,10 +38,16 @@
         font-weight: bold;
         margin-bottom: 1.8rem;
         font-size: $mid-font-size;
+        color: var(--text-primary);
 
         @include respond(phone) {
           font-size: 2rem;
         }
+      }
+
+      & p {
+        color: var(--text-secondary);
+        line-height: 1.8;
       }
 
       & p > a {
@@ -60,19 +66,197 @@
 
       & .thumbnail {
         border: none;
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-        transition: all 0.2s ease-out;
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.08), 0 0 6px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(14, 165, 233, 0.03);
         transition: 0.5s transform cubic-bezier(0.155, 1.105, 0.295, 1.12),
           0.5s box-shadow,
           0.5s -webkit-transform cubic-bezier(0.155, 1.105, 0.295, 1.12);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        aspect-ratio: 3 / 2;
+        width: 100%;
+        display: block;
 
         @include respond(phone) {
-          border: 1px solid $light-grey;
           box-shadow: none;
           margin-bottom: 3.2rem;
+        }
+
+        &:hover {
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba($primary-color, 0.12);
+          border-color: rgba($primary-color, 0.3);
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
         }
       }
     }
   }
+}
+
+// Project badge
+.project-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+
+  &--wip {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+}
+
+// Tech tags under project descriptions
+.project-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.tech-tag {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  font-family: "JetBrains Mono", monospace;
+  background: var(--tech-tag-bg);
+  color: var(--tech-tag-text);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: var(--tech-tag-text);
+  }
+}
+
+.project-points-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 2rem;
+
+  li {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 2rem;
+    text-align: left;
+
+    &::before {
+      content: "•";
+      color: $primary-color;
+      font-size: 2rem;
+      position: absolute;
+      left: 0;
+      top: -0.2rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+// Work-In-Progress Placeholder Card
+.project-wip-placeholder {
+  background: linear-gradient(135deg, #0e1726 0%, #030712 100%) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid var(--border-color) !important;
+  text-decoration: none;
+  overflow: hidden;
+
+  .wip-content {
+    text-align: center;
+    padding: 2rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .wip-icon {
+    font-size: 5.6rem;
+    color: $primary-color;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 0 20px rgba($primary-color, 0.4);
+  }
+
+  .wip-pulse {
+    animation: wip-rotate 15s linear infinite;
+  }
+
+  h4 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  p {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .wip-sub {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  // Radial animating glow background
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba($primary-color, 0.08) 0%, transparent 60%);
+    animation: wip-glow-move 10s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+}
+
+// Custom Network placeholder accent styling
+.project-network-placeholder {
+  background: linear-gradient(135deg, #130a21 0%, #030208 100%) !important;
+  
+  .wip-icon {
+    color: $accent-color !important;
+    text-shadow: 0 0 20px rgba($accent-color, 0.4) !important;
+  }
+  
+  &::before {
+    background: radial-gradient(circle, rgba($accent-color, 0.08) 0%, transparent 60%) !important;
+  }
+}
+
+@keyframes wip-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes wip-glow-move {
+  0% { transform: translate(-15%, -15%); }
+  100% { transform: translate(15%, 15%); }
 }

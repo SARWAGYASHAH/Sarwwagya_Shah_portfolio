@@ -1,0 +1,70 @@
+// Theme Toggle Button
+.theme-toggle {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px var(--shadow-color);
+
+  &:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 25px var(--shadow-heavy);
+    border-color: $primary-color;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &__icon {
+    font-size: 2rem;
+    transition: all 0.4s ease;
+    position: absolute;
+
+    &--sun {
+      color: #f59e0b;
+      opacity: 0;
+      transform: rotate(-90deg) scale(0);
+    }
+
+    &--moon {
+      color: #6366f1;
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @include respond(phone) {
+    top: 1rem;
+    right: 1rem;
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+}
+
+// When dark mode is active, show sun, hide moon
+[data-theme="dark"] {
+  .theme-toggle {
+    &__icon {
+      &--sun {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+
+      &--moon {
+        opacity: 0;
+        transform: rotate(90deg) scale(0);
+      }
+    }
+  }
+}

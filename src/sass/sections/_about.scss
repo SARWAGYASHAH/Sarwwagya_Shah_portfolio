@@ -1,21 +1,18 @@
 #about {
-  background-color: $primary-color;
-  background-image: linear-gradient(
-    135deg,
-    $primary-color 0%,
-    $secondary-color 100%
-  );
-  color: $white-color;
+  background: transparent;
+  color: var(--text-primary);
   height: 100%;
   border-top: 0px;
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
-  padding-bottom: 10%;
+  padding: 10rem 0 15rem;
+  transition: all 0.4s ease;
 
   @include respond(tab-land) {
     height: 100%;
-    -webkit-clip-path: none;
-    clip-path: none;
+    padding: 8rem 0;
+  }
+
+  .section-title {
+    color: $white-color;
   }
 
   .about-wrapper {
@@ -35,6 +32,16 @@
       @include respond(tab-port-sm) {
         padding-bottom: 6.4rem;
       }
+
+      img {
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+
+        &:hover {
+          transform: scale(1.03);
+        }
+      }
     }
 
     &__info {
@@ -49,6 +56,7 @@
 
       &-text {
         text-align: left;
+        line-height: 1.8;
 
         @include respond(tab-port) {
           text-align: left;
@@ -76,4 +84,294 @@
       }
     }
   }
+
+  // Glassmorphic cards for profile dashboard
+  .about-card {
+    background: rgba(22, 22, 31, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 3.2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 25px rgba(139, 92, 246, 0.03);
+    height: 100%;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(14, 165, 233, 0.2);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 35px rgba(14, 165, 233, 0.12);
+    }
+
+    @include respond(tab-port-sm) {
+      padding: 2.4rem;
+    }
+  }
+
+  // Profile layout styles
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    text-align: left;
+
+    @include respond(phone) {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.6rem;
+    }
+  }
+
+  .profile-meta {
+    .profile-name {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 0.4rem;
+      background: linear-gradient(135deg, $white-color 30%, var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .profile-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: $primary-color;
+      margin: 0;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: "JetBrains Mono", monospace;
+    }
+  }
+
+  // Profile Photo Frame
+  .about-profile-frame {
+    position: relative;
+    display: inline-block;
+    padding: 0.4rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color, $accent-color);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15);
+    transition: all 0.3s ease;
+    width: 178px;
+    height: 178px;
+    flex-shrink: 0;
+
+    &:hover {
+      transform: rotate(4deg) scale(1.04);
+      box-shadow: 0 15px 35px rgba(14, 165, 233, 0.25);
+    }
+
+    img {
+      border-radius: 50% !important;
+      display: block;
+      object-fit: cover;
+      width: 170px !important;
+      height: 170px !important;
+      border: 3px solid #111118 !important; // Match secondary background
+    }
+  }
+
+  // Available status indicator
+  .status-badge {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-color);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    animation: status-pulse 2s infinite;
+  }
+
+  .status-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: "JetBrains Mono", monospace;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.25); }
+  }
+
+  // Competency tags / Pillars
+  .about-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: flex-start;
+
+    @include respond(phone) {
+      justify-content: center;
+    }
+  }
+
+  .pillar-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(14, 165, 233, 0.18);
+    color: #38bdf8;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    font-family: "JetBrains Mono", monospace;
+    transition: all 0.3s ease;
+
+    i {
+      font-size: 1.2rem;
+    }
+
+    &:hover {
+      background: rgba(14, 165, 233, 0.15);
+      border-color: $primary-color;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+    }
+  }
+
+  // Resume section and stats layout
+  .about-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+
+    @include respond(phone) {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+  }
+
+  .stat-card {
+    background: rgba(10, 10, 15, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 1.6rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(14, 165, 233, 0.05);
+      border-color: rgba(14, 165, 233, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $primary-color;
+      font-size: 1.6rem;
+      transition: all 0.3s ease;
+    }
+
+    &:nth-child(2) {
+      .stat-icon {
+        background: rgba(139, 92, 246, 0.1);
+        color: $accent-color;
+      }
+    }
+
+    &:nth-child(3) {
+      .stat-icon {
+        background: rgba(6, 182, 212, 0.1);
+        color: $secondary-color;
+      }
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+  }
+
+  .resume-preview-section {
+    text-align: left;
+
+    .resume-section-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.8rem;
+
+      i {
+        color: $primary-color;
+      }
+    }
+  }
+
+  .resume-preview-container {
+    background: rgba(10, 10, 15, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 0.6rem;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    width: 100%;
+  }
+
+  .resume-actions {
+    display: flex;
+    gap: 1.6rem;
+    width: 100%;
+
+    .cta-btn {
+      flex: 1;
+      padding: 1.2rem 1.6rem;
+      font-size: 1.3rem;
+      text-align: center;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @include respond(phone) {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
 }
+

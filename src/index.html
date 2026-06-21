@@ -1,60 +1,132 @@
-<!--
-  Hello!
-  -
-  Simplefolio is a clean and responsive portfolio template for Developers!
-  Created by Jacobo Martinez.
-  -
-  Github Repo: https://github.com/cobiwave/simplefolio/
-  Readme: https://github.com/cobiwave/simplefolio/README.md
-  -
-  For business & inquires, contact me -> jacobojavier98@gmail.com
--->
 <!DOCTYPE html>
-<html lang="en" class="sr">
+<html lang="en" class="sr" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="shortcut icon" type="image/png" href="assets/favicon.png" />
 
-    <!-- Todo: put here your site title -->
-    <title>[Your name here] | Developer</title>
-    <!-- Todo: add some coding keywords below - e.g: (javascript, yourusername, etc) -->
-    <meta name="keywords" content="[username], [name], skill" />
-    <!-- Todo: improve your SEO by adding a small description of you -->
-    <meta name="description" content="[Your name here] | Developer" />
+    <title>Sarwagya Shah | AI/ML Engineer</title>
+    <meta
+      name="keywords"
+      content="sarwagyashah, AI, ML, deep learning, computer vision, NLP, portfolio, python, pytorch, tensorflow"
+    />
+    <meta
+      name="description"
+      content="Sarwagya Shah — AI/ML Engineer specializing in Deep Learning, Computer Vision, and NLP. Building scalable MLOps pipelines and RAG-based LLM applications."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Sarwagya Shah | AI/ML Engineer" />
+    <meta
+      property="og:description"
+      content="AI/ML Engineer specializing in Deep Learning, Computer Vision, and NLP. Building scalable MLOps pipelines and RAG-based LLM applications."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sarwagya Shah | AI/ML Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI/ML Engineer specializing in Deep Learning, Computer Vision, and NLP."
+    />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
     />
     <link rel="stylesheet" href="styles.scss" />
     <script
       defer
       src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"
     ></script>
-
-    <!-- Todo: remove the below script once you finish your portfolio -->
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
   </head>
 
-  <!-- Todo: read the following HTML Todos to create your stunning portfolio website -->
   <body>
     <div id="top"></div>
+
+    <!-- Global Dynamic Background -->
+    <div class="dynamic-bg">
+      <div class="dynamic-bg__particles" id="global-particles"></div>
+      <div class="dynamic-bg__orb dynamic-bg__orb--1"></div>
+      <div class="dynamic-bg__orb dynamic-bg__orb--2"></div>
+      <div class="dynamic-bg__orb dynamic-bg__orb--3"></div>
+      <div class="dynamic-bg__orb dynamic-bg__orb--4"></div>
+    </div>
+
+    <!-- **** Navbar **** -->
+    <nav id="navbar" class="navbar">
+      <div class="navbar__logo">
+        <a href="#top">SS<span class="navbar__logo-dot">.</span></a>
+      </div>
+      <button class="navbar__hamburger" id="navbar-hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="navbar__links" id="navbar-links">
+        <li><a href="#about" class="navbar__link">About</a></li>
+        <li><a href="#projects" class="navbar__link">Projects</a></li>
+        <li><a href="#contact" class="navbar__link">Contact</a></li>
+        <li><a href="skills.html" class="navbar__link">Skills</a></li>
+        <li>
+          <a
+            href="assets/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            class="navbar__link navbar__link--resume"
+          >Resume</a>
+        </li>
+      </ul>
+    </nav>
 
     <!-- **** Hero Section **** -->
     <section id="hero" class="jumbotron">
       <div class="container">
-        <h1 class="hero-title load-hidden">
-          Hi, my name is <span class="text-color-main">Your Name</span>
-          <br />
-          I'm the Unknown Developer.
-        </h1>
-        <p class="hero-cta load-hidden">
-          <a rel="noreferrer" class="cta-btn cta-btn--hero" href="#about"
-            >Know more</a
-          >
-        </p>
+        <div class="hero-content">
+          <div class="hero-text">
+            <p class="hero-greeting load-hidden">👋 Hey there, I'm</p>
+            <h1 class="hero-title load-hidden">
+              <span class="text-color-main">Sarwagya Shah</span>
+            </h1>
+            <h2 class="hero-subtitle-wrapper load-hidden">
+              <span class="hero-subtitle" id="hero-subtitle"></span>
+            </h2>
+            <p class="hero-description load-hidden">
+              <strong>AI/ML Engineer</strong> specializing in <strong>Deep Learning</strong>, <strong>Computer Vision</strong>, and <strong>NLP</strong>.
+              Building scalable <strong>MLOps pipelines</strong> and <strong>RAG-based LLM applications</strong>.
+            </p>
+            <div class="hero-cta load-hidden">
+              <a rel="noreferrer" class="cta-btn cta-btn--hero" href="#projects"
+                >View My Work</a
+              >
+              <a rel="noreferrer" class="cta-btn cta-btn--hero-outline" href="#contact"
+                >Get In Touch</a
+              >
+            </div>
+            <div class="hero-social load-hidden">
+              <a href="https://github.com/SARWAGYASHAH" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <i class="fa fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/sarwagyashahonline/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <i class="fa fa-linkedin"></i>
+              </a>
+              <a href="mailto:sarwagya231b294@gmail.com" aria-label="Email">
+                <i class="fa fa-envelope"></i>
+              </a>
+            </div>
+            <div class="hero-scroll-down load-hidden">
+              <a href="#about" aria-label="Scroll down to About section">
+                <i class="fa fa-angle-down"></i>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <!-- /END Hero Section -->
@@ -62,39 +134,78 @@
     <!-- **** About Section **** -->
     <section id="about">
       <div class="container">
-        <h2 class="section-title load-hidden">About me</h2>
+        <h2 class="section-title load-hidden">About Me</h2>
         <div class="row about-wrapper">
-          <div class="col-md-6 col-sm-12">
-            <div class="about-wrapper__image load-hidden">
-              <img
-                alt="Profile Image"
-                class="img-fluid rounded shadow-lg"
-                height="auto"
-                width="300px"
-                src="assets/profile.jpg"
-                alt="Profile Image"
-              />
+          <!-- Profile Card Column -->
+          <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+            <div class="about-card about-card--profile about-wrapper__info load-hidden">
+              <div class="profile-header">
+                <div class="about-profile-frame">
+                  <img
+                    alt="Sarwagya Shah Profile Photo"
+                    class="img-fluid"
+                    height="auto"
+                    src="assets/profile.png"
+                  />
+                </div>
+                <div class="profile-meta">
+                  <h3 class="profile-name">Sarwagya Shah</h3>
+                  <p class="profile-title">AI/ML Engineer</p>
+                </div>
+              </div>
+
+              <div class="profile-bio mt-4">
+                <p class="about-wrapper__info-text">
+                  I'm an <strong>AI/ML Engineer</strong> specializing in <strong>Deep Learning</strong>, <strong>Computer Vision</strong>, and <strong>NLP</strong>, with hands-on experience in <strong>TensorFlow</strong>, <strong>PyTorch</strong>, and <strong>AWS</strong>. I build scalable <strong>MLOps pipelines</strong>, deploy production-grade <strong>REST APIs</strong>, and develop <strong>RAG-based LLM applications</strong> using modern frameworks.
+                </p>
+                <p class="about-wrapper__info-text">
+                  Currently pursuing a <strong>B.Tech in Computer Science</strong> at <strong>Jaypee University of Engineering and Technology (JUET)</strong>, Guna. Passionate about building production-grade ML systems and exploring the intersection of <strong>LLMs</strong> and <strong>retrieval-augmented generation</strong> to design self-auditing knowledge retrieval workflows.
+                </p>
+              </div>
+
+              <div class="about-pillars mt-4">
+                <span class="pillar-tag"><i class="fa fa-code-fork"></i> Generative AI / RAG</span>
+                <span class="pillar-tag"><i class="fa fa-cubes"></i> Scalable MLOps</span>
+                <span class="pillar-tag"><i class="fa fa-shield"></i> Secure Systems</span>
+              </div>
             </div>
           </div>
-          <div class="col-md-6 col-sm-12">
-            <div class="about-wrapper__info load-hidden">
-              <p class="about-wrapper__info-text">
-                This is where you can describe about yourself. The more you
-                describe about yourself, the more chances you have!
-              </p>
-              <p class="about-wrapper__info-text">
-                Extra Information about you! like hobbies and your goals.
-              </p>
-              <span class="d-flex mt-3">
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  class="cta-btn cta-btn--resume"
-                  href="assets/resume.pdf"
-                >
-                  View Resume
-                </a>
-              </span>
+
+          <!-- Resume & Stats Card Column -->
+          <div class="col-lg-6 col-md-12">
+            <div class="about-card about-card--resume about-wrapper__resume load-hidden">
+              <!-- Resume Preview Section -->
+              <div class="resume-preview-section" style="height: 100%; display: flex; flex-direction: column;">
+                <h4 class="resume-section-title mb-3">
+                  <i class="fa fa-file-pdf-o"></i> Resume Preview
+                </h4>
+                <div class="resume-preview-container mb-3" style="flex-grow: 1;">
+                  <iframe
+                    src="assets/resume.pdf#toolbar=0&navpanes=0&scrollbar=0"
+                    width="100%"
+                    height="450px"
+                    style="border: none; border-radius: 8px; display: block;"
+                  ></iframe>
+                </div>
+                <div class="resume-actions d-flex gap-3">
+                  <a
+                    rel="noreferrer"
+                    target="_blank"
+                    class="cta-btn cta-btn--resume"
+                    href="assets/resume.pdf"
+                  >
+                    View Fullscreen
+                  </a>
+                  <a
+                    rel="noreferrer"
+                    download="Sarwagya_Shah_Resume.pdf"
+                    class="cta-btn cta-btn--resume-download"
+                    href="assets/resume.pdf"
+                  >
+                    Download PDF
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -102,37 +213,41 @@
     </section>
     <!-- /END About Section -->
 
+    <!-- Skills section moved to standalone page: skills.html -->
+
     <!-- **** Projects Section **** -->
     <section id="projects">
       <div class="container">
         <div class="project-wrapper">
           <h2 class="section-title dark-blue-text">Projects</h2>
 
-          <!-- Notice: each .row is a project -->
+          <!-- Project 1: QueryBridge Hybrid RAG -->
           <div class="row">
             <div class="col-lg-4 col-sm-12">
               <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Project Title 0</h3>
+                <span class="project-badge project-badge--wip">🛠️ In Progress</span>
+                <h3 class="project-wrapper__text-title">QueryBridge — Hybrid RAG</h3>
                 <div>
-                  <p class="mb-4">
-                    Describe the project being very specific, you can use the Twitter standard: no more than 280 characters: 
-                    complement the information: the skills learned or reinforced in its realization and how you faced it, 
-                    prove to be proactive in the search for solutions.
-                  </p>
+                  <ul class="project-points-list">
+                    <li><strong>Multi-Factor Confidence</strong>: Combines <strong>similarity</strong>, <strong>context coverage</strong>, and <strong>source agreement</strong> into a <strong>0–1 score</strong>.</li>
+                    <li><strong>Contradiction Detection</strong>: Pairwise <strong>LLM comparison</strong> of retrieved chunks with a custom <strong>confidence score penalty</strong>.</li>
+                    <li><strong>Gap Classification</strong>: Identifies context shortcomings as <strong>missing, partial, or contradictory knowledge gaps</strong>.</li>
+                    <li><strong>Self-Aware Routing</strong>: Answers directly when confident, triggers <strong>web search</strong> when not, or escalates to a <strong>human expert</strong>.</li>
+                    <li><strong>Intelligent Search</strong>: Generates <strong>3–5 diverse queries</strong>, ranks for specificity, and searches via <strong>Serper.dev</strong>.</li>
+                    <li><strong>7-Metric Evaluation</strong>: Measures retrieval <strong>precision, recall, faithfulness</strong>, and <strong>gap detection accuracy</strong>.</li>
+                  </ul>
+                  <div class="project-tech-tags">
+                    <span class="tech-tag">ChromaDB</span>
+                    <span class="tech-tag">LangChain</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">Streamlit</span>
+                  </div>
                 </div>
                 <a
                   rel="noreferrer"
                   target="_blank"
-                  class="cta-btn cta-btn--hero"
-                  href="#!"
-                >
-                  See Live
-                </a>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  class="cta-btn text-color-main"
-                  href="#!"
+                  class="cta-btn cta-btn--project"
+                  href="https://github.com/SARWAGYASHAH/QueryBridge-RAG-with-active-knowledge-gap-detection"
                 >
                   Source Code
                 </a>
@@ -140,18 +255,61 @@
             </div>
             <div class="col-lg-8 col-sm-12">
               <div class="project-wrapper__image load-hidden">
-                <a rel="noreferrer" href="#!" target="_blank">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
+                <a rel="noreferrer" href="https://github.com/SARWAGYASHAH/QueryBridge-RAG-with-active-knowledge-gap-detection" target="_blank">
+                  <div class="thumbnail rounded project-wip-placeholder">
+                    <div class="wip-content">
+                      <div class="wip-icon">
+                        <i class="fa fa-cogs wip-pulse"></i>
+                      </div>
+                      <h4>QueryBridge</h4>
+                      <p>System in Active Development</p>
+                      <span class="wip-sub">Active Knowledge Gap Detection & RAG Pipeline</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- /END Project -->
+
+          <!-- Project 2: Anomalous Sound Detection -->
+          <div class="row">
+            <div class="col-lg-4 col-sm-12">
+              <div class="project-wrapper__text load-hidden">
+                <h3 class="project-wrapper__text-title">Anomalous Sound Detection</h3>
+                <div>
+                  <ul class="project-points-list">
+                    <li><strong>7-Stage ML Pipeline</strong>: Full sequential pipeline from raw audio ingestion to <strong>anomaly score fusion</strong>.</li>
+                    <li><strong>Mel-Spectrogram Features</strong>: Converts audio into spectrograms using <strong>STFT</strong> & <strong>MFCC features</strong>.</li>
+                    <li><strong>Deep Learning Ensemble</strong>: Keras <strong>Autoencoder</strong> (reconstruction error) and PyTorch <strong>STGram-MFN</strong> for domain shift.</li>
+                    <li><strong>FastAPI & Web Dashboard</strong>: Live audio uploading and scoring with custom <strong>severity alarm thresholds</strong>.</li>
+                    <li><strong>Experiment Logs</strong>: Track metrics, hyperparameters, evaluation plots, and versions with <strong>MLflow</strong>.</li>
+                  </ul>
+                  <div class="project-tech-tags">
+                    <span class="tech-tag">Deep Learning</span>
+                    <span class="tech-tag">CNN</span>
+                    <span class="tech-tag">Transfer Learning</span>
+                    <span class="tech-tag">VGG16</span>
+                  </div>
+                </div>
+                <a
+                  rel="noreferrer"
+                  target="_blank"
+                  class="cta-btn cta-btn--project"
+                  href="https://github.com/SARWAGYASHAH/Anomalous-Sound-Detection-using-Spectrograms/tree/migrate-to-keras"
+                >
+                  Source Code
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-8 col-sm-12">
+              <div class="project-wrapper__image load-hidden">
+                <a rel="noreferrer" href="https://github.com/SARWAGYASHAH/Anomalous-Sound-Detection-using-Spectrograms/tree/migrate-to-keras" target="_blank">
+                  <div class="thumbnail rounded">
                     <img
-                      alt="Project Image"
+                      alt="Anomalous Sound Detection Project"
                       class="img-fluid"
-                      src="assets/project.jpg"
+                      src="assets/project-sound.png"
                     />
                   </div>
                 </a>
@@ -160,31 +318,31 @@
           </div>
           <!-- /END Project -->
 
-          <!-- Notice: each .row is a project -->
+          <!-- Project 3: Indian Mandi Price Intelligence -->
           <div class="row">
             <div class="col-lg-4 col-sm-12">
               <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Project Title 1</h3>
+                <h3 class="project-wrapper__text-title">Mandi Price Intelligence</h3>
                 <div>
-                  <p class="mb-4">
-                    Demonstrate in this description the skills of a programmer: such as having commitment, 
-                    having perseverance and accepting alternative solutions. Remember that being a portfolio you are not selling the project, 
-                    you are selling yourself, it reflects the resources used: Frameworks, libraries, platforms, etc.
-                  </p>
+                  <ul class="project-points-list">
+                    <li><strong>736K+ Quote Database</strong>: Cleaned and structured crop prices across 26 states with <strong>SQLite indexing</strong>.</li>
+                    <li><strong>Prophet Time-Series</strong>: Forecasts Potato, Onion, and Tomato price trends with <strong>seasonal multipliers</strong>.</li>
+                    <li><strong>Spike Anomaly Auditing</strong>: Isolates anomalous price movements utilizing statistical <strong>z-score flags</strong>.</li>
+                    <li><strong>Power BI Dashboard</strong>: 4-page Star schema model with 18 <strong>DAX measures</strong> monitoring price seasonality.</li>
+                    <li><strong>Portfolio Web Platform</strong>: Multi-page static web portal with <strong>WebGL shader background</strong> on GitHub Pages.</li>
+                  </ul>
+                  <div class="project-tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">Power BI</span>
+                    <span class="tech-tag">Prophet</span>
+                  </div>
                 </div>
                 <a
                   rel="noreferrer"
                   target="_blank"
-                  class="cta-btn cta-btn--hero"
-                  href="#!"
-                >
-                  See Live
-                </a>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  class="cta-btn text-color-main"
-                  href="#!"
+                  class="cta-btn cta-btn--project"
+                  href="https://github.com/SARWAGYASHAH/mandi-price-dashboard"
                 >
                   Source Code
                 </a>
@@ -192,18 +350,12 @@
             </div>
             <div class="col-lg-8 col-sm-12">
               <div class="project-wrapper__image load-hidden">
-                <a rel="noreferrer" href="#!" target="_blank">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
+                <a rel="noreferrer" href="https://github.com/SARWAGYASHAH/mandi-price-dashboard" target="_blank">
+                  <div class="thumbnail rounded">
                     <img
-                      alt="Project Image"
+                      alt="Mandi Price Intelligence Project"
                       class="img-fluid"
-                      src="assets/project.jpg"
+                      src="assets/project-mandi.png"
                     />
                   </div>
                 </a>
@@ -212,30 +364,31 @@
           </div>
           <!-- /END Project -->
 
-          <!-- Notice: each .row is a project -->
+          <!-- Project 4: Network Security ML Pipeline -->
           <div class="row">
             <div class="col-lg-4 col-sm-12">
               <div class="project-wrapper__text load-hidden">
-                <h3 class="project-wrapper__text-title">Project Title 2</h3>
+                <h3 class="project-wrapper__text-title">Network Security ML Pipeline</h3>
                 <div>
-                  <p class="mb-4">
-                    If the project was collaborative, reflect it in this description, that will demonstrate communication and/or leadership skills. 
-                    Additionally, if you made use of the mastery of a second language, it will reflect on you professionalism.
-                  </p>
+                  <ul class="project-points-list">
+                    <li><strong>End-to-End MLOps Pipeline</strong>: Modular ingestion, validation, transformation, training, and evaluation workflow.</li>
+                    <li><strong>Data Validation & Drift</strong>: Statistical schema check and <strong>data drift detection</strong> using custom YAML configurations.</li>
+                    <li><strong>Advanced Preprocessing</strong>: Missing data imputation via <strong>KNNImputer</strong> and pipeline-based <strong>robust feature scaling</strong>.</li>
+                    <li><strong>Model Selection</strong>: Evaluates multiple classification models using cross-validated <strong>GridSearchCV hyperparameter tuning</strong>.</li>
+                    <li><strong>Experiment Tracking</strong>: Tracks parameters, performance metrics, and versioned model artifacts with <strong>MLflow</strong>.</li>
+                  </ul>
+                  <div class="project-tech-tags">
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">MLflow</span>
+                    <span class="tech-tag">AWS</span>
+                    <span class="tech-tag">Docker</span>
+                  </div>
                 </div>
                 <a
                   rel="noreferrer"
                   target="_blank"
-                  class="cta-btn cta-btn--hero"
-                  href="#!"
-                >
-                  See Live
-                </a>
-                <a
-                  rel="noreferrer"
-                  target="_blank"
-                  class="cta-btn text-color-main"
-                  href="#!"
+                  class="cta-btn cta-btn--project"
+                  href="https://github.com/SARWAGYASHAH/Network-Security-"
                 >
                   Source Code
                 </a>
@@ -243,19 +396,16 @@
             </div>
             <div class="col-lg-8 col-sm-12">
               <div class="project-wrapper__image load-hidden">
-                <a rel="noreferrer" href="#!" target="_blank">
-                  <div
-                    data-tilt
-                    data-tilt-max="4"
-                    data-tilt-glare="true"
-                    data-tilt-max-glare="0.5"
-                    class="thumbnail rounded js-tilt"
-                  >
-                    <img
-                      alt="Project Image"
-                      class="img-fluid"
-                      src="assets/project.jpg"
-                    />
+                <a rel="noreferrer" href="https://github.com/SARWAGYASHAH/Network-Security-" target="_blank">
+                  <div class="thumbnail rounded project-wip-placeholder project-network-placeholder">
+                    <div class="wip-content">
+                      <div class="wip-icon">
+                        <i class="fa fa-shield wip-pulse"></i>
+                      </div>
+                      <h4>Network Security</h4>
+                      <p>Automated MLOps Pipeline</p>
+                      <span class="wip-sub">Ingestion, Validation, & Drift Detection</span>
+                    </div>
                   </div>
                 </a>
               </div>
@@ -270,16 +420,52 @@
     <!-- **** Contact Section **** -->
     <section id="contact">
       <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-wrapper load-hidden">
-          <p class="contact-wrapper__text">[Put your call to action here]</p>
-          <a
-            rel="noreferrer"
-            target="_blank"
-            class="cta-btn cta-btn--resume"
-            href="mailto:example@email.com"
-            >Call to Action</a
-          >
+        <h2 class="section-title load-hidden">Contact</h2>
+        <div class="contact-card load-hidden">
+          <div class="contact-card__content">
+            <h3 class="contact-card__title">Let's build the future of AI together!</h3>
+            <p class="contact-card__text">
+              Interested in collaborating, discussing research, or exploring AI/ML opportunities? Drop a line or connect.
+            </p>
+            <div class="contact-cta-wrapper">
+              <a
+                rel="noreferrer"
+                target="_blank"
+                class="cta-btn cta-btn--contact-primary"
+                href="https://www.linkedin.com/in/sarwagyashahonline/"
+                >Say Hello 👋</a
+              >
+            </div>
+            <div class="contact-tiles">
+              <a href="https://www.linkedin.com/in/sarwagyashahonline/" target="_blank" rel="noreferrer" class="contact-tile">
+                <div class="contact-tile__icon-wrapper">
+                  <i class="fa fa-linkedin"></i>
+                </div>
+                <div class="contact-tile__info">
+                  <span class="contact-tile__label">LinkedIn</span>
+                  <span class="contact-tile__value">sarwagyashahonline</span>
+                </div>
+              </a>
+              <a href="https://github.com/SARWAGYASHAH" target="_blank" rel="noreferrer" class="contact-tile">
+                <div class="contact-tile__icon-wrapper">
+                  <i class="fa fa-github"></i>
+                </div>
+                <div class="contact-tile__info">
+                  <span class="contact-tile__label">GitHub</span>
+                  <span class="contact-tile__value">SARWAGYASHAH</span>
+                </div>
+              </a>
+              <a href="mailto:sarwagya231b294@gmail.com" class="contact-tile">
+                <div class="contact-tile__icon-wrapper">
+                  <i class="fa fa-envelope"></i>
+                </div>
+                <div class="contact-tile__info">
+                  <span class="contact-tile__label">Email</span>
+                  <span class="contact-tile__value">sarwagya231b294@gmail.com</span>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -291,50 +477,63 @@
         <a rel="noreferrer" href="#top" class="back-to-top">
           <i class="fa fa-angle-up fa-2x" aria-hidden="true"></i>
         </a>
+        <div class="footer-contact-info">
+          <h4 class="footer-contact-title">Let's Connect & Build the Future of AI</h4>
+          <p class="footer-contact-desc">
+            Always open to discussing machine learning architecture, engineering challenges, or collaboration opportunities.
+          </p>
+          <p class="footer-contact-email">
+            <i class="fa fa-envelope"></i> <a href="mailto:sarwagya231b294@gmail.com">sarwagya231b294@gmail.com</a>
+          </p>
+        </div>
+
         <div class="social-links">
-          <a rel="noreferrer" href="#!" target="_blank">
-            <i class="fa fa-twitter fa-inverse"></i>
-          </a>
-          <a rel="noreferrer" href="#!" target="_blank">
+          <a
+            rel="noreferrer"
+            href="https://www.linkedin.com/in/sarwagyashahonline/"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
             <i class="fa fa-linkedin fa-inverse"></i>
           </a>
-          <a rel="noreferrer" href="#!" target="_blank">
+          <a
+            rel="noreferrer"
+            href="https://github.com/SARWAGYASHAH"
+            target="_blank"
+            aria-label="GitHub"
+          >
             <i class="fa fa-github fa-inverse"></i>
+          </a>
+          <a
+            rel="noreferrer"
+            href="https://x.com/sarwagyasonline"
+            target="_blank"
+            aria-label="Twitter/X"
+          >
+            <i class="fa fa-twitter fa-inverse"></i>
+          </a>
+          <a
+            rel="noreferrer"
+            href="https://www.instagram.com/sarwagyashahonline/"
+            target="_blank"
+            aria-label="Instagram"
+          >
+            <i class="fa fa-instagram fa-inverse"></i>
+          </a>
+          <a
+            rel="noreferrer"
+            href="mailto:sarwagya231b294@gmail.com"
+            aria-label="Email"
+          >
+            <i class="fa fa-envelope fa-inverse"></i>
           </a>
         </div>
 
         <hr />
 
-        <!-- Notice: if you want to give me some credit, it will be huge for me! if not, put your data on it -->
         <p class="footer__text">
-          © 2021 - Template developed by
-          <a rel="noreferrer" href="https://github.com/cobiwave" target="_blank"
-            >Jacobo Martínez</a
-          >
-        </p>
-
-        <!-- TO DO: remove this entire paragraph once you finish your portfolio -->
-        <p class="mt-3 pt-3">
-          <a
-            rel="noreferrer"
-            class="github-button"
-            href="https://github.com/cobiwave/simplefolio/fork"
-            data-icon="octicon-repo-forked"
-            data-size="large"
-            data-show-count="true"
-            aria-label="Fork ntkme/github-buttons on GitHub"
-            >Fork</a
-          >
-          <a
-            rel="noreferrer" 
-            class="github-button"
-            href="https://github.com/cobiwave/simplefolio"
-            data-icon="octicon-star"
-            data-size="large"
-            data-show-count="true"
-            aria-label="Star cobiwave/simplefolio on GitHub"
-            >Star</a
-          >
+          © 2026 Sarwagya Shah. Built with
+          <i class="fa fa-heart" style="color: #dc3545"></i>
         </p>
       </div>
     </footer>

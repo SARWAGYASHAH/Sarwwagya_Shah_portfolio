@@ -1,0 +1,170 @@
+// Navbar
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+
+  &--scrolled {
+    padding: 0.8rem 4rem;
+    background: rgba(10, 10, 15, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  @include respond(phone) {
+    padding: 1rem 2rem;
+  }
+
+  &__logo {
+    a {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: $white-color;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+
+    &-dot {
+      color: $primary-color;
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+
+    @include respond(tab-port) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 70%;
+      max-width: 300px;
+      height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+      background: rgba(10, 10, 15, 0.98);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 9998;
+
+      &.active {
+        right: 0;
+      }
+    }
+  }
+
+  &__link {
+    font-family: "Inter", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    position: relative;
+
+    &:hover {
+      color: $white-color;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    &--resume {
+      color: $primary-color;
+      border: 1.5px solid $primary-color;
+      margin-left: 0.5rem;
+
+      &:hover {
+        background: $primary-color;
+        color: $white-color;
+      }
+    }
+
+    @include respond(tab-port) {
+      font-size: 1.8rem;
+      padding: 1.2rem 2rem;
+    }
+  }
+
+  // Hamburger
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 4rem;
+    height: 4rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    padding: 0;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $white-color;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    &.active {
+      span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      span:nth-child(2) {
+        opacity: 0;
+      }
+      span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+    }
+
+    @include respond(tab-port) {
+      display: flex;
+    }
+  }
+}
+
+// Mobile overlay
+.navbar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9997;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+}

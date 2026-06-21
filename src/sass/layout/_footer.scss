@@ -1,28 +1,30 @@
 .footer {
-  background-color: $dark-grey;
+  background: transparent;
   color: $white-color;
   padding: 4.8rem 0;
+  transition: all 0.4s ease;
 
   @include respond(phone) {
     border: 0px;
   }
 
   &__text {
-    color: darken($white-color, 50%);
+    color: var(--footer-text);
     font-size: 1.3rem;
 
+    .fa-heart {
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
     a {
-      color: darken($white-color, 50%);
+      color: var(--footer-text);
       font-size: 1.3rem;
       transition: all 0.4s;
       display: inline-block;
-      background-color: $dark-grey;
 
       &:hover,
       &:active {
         color: $primary-color;
-        -webkit-box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
-        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
       }
     }
   }
@@ -31,8 +33,13 @@
     margin: 1rem auto;
     border: 0;
     width: 50%;
-    border-top: 2px solid grey;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
   }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
 
 .social-links {
@@ -44,15 +51,18 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     color: $white-color;
     font-size: 3rem;
     width: 5rem;
     height: 5rem;
     margin: $default-font-size $default-font-size;
-    transition: all 0.2s ease-in;
+    transition: all 0.3s ease;
+    border-radius: 50%;
 
     &:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
+      color: $primary-color;
     }
   }
 }
@@ -63,6 +73,56 @@
   transition: all 0.2s ease-in;
 
   &:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    color: $primary-color;
+  }
+}
+
+// Footer contact block
+.footer-contact-info {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.2rem;
+  padding: 0 2rem;
+
+  .footer-contact-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .footer-contact-desc {
+    font-size: 1.4rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.6rem;
+  }
+
+  .footer-contact-email {
+    font-size: 1.4rem;
+    font-family: "JetBrains Mono", monospace;
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+
+    a {
+      color: $primary-color;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: $secondary-color;
+        text-shadow: 0 0 10px rgba($primary-color, 0.3);
+      }
+    }
+
+    i {
+      font-size: 1.5rem;
+    }
   }
 }
